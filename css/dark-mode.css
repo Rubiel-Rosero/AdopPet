@@ -1,0 +1,226 @@
+/* ==========================================================================
+   ADOPPET - MODO OSCURO (dark-mode.css)
+   Laboratorio No. 3 - Fundamentos Web UNIAJC
+   Estos estilos solo se aplican cuando JavaScript agrega la clase
+   "modo-oscuro" al <body>. estilos.css (Laboratorio 2) no se modifica.
+     1. Botón de cambio de tema (visible en ambos modos)
+     2. Paleta oscura: se redefinen las variables de estilos.css
+     3. Estructura común: header y footer
+     4. Componentes con colores fijos (#ffffff, rgba blancos)
+   ========================================================================== */
+
+/* ===== 1. BOTÓN DE CAMBIO DE TEMA ===== */
+.boton-tema {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    font-size: 1.15rem;
+    line-height: 1;
+    border-radius: 50%;
+    border: 1px solid var(--color-borde);
+    background-color: var(--color-fondo-suave);
+    cursor: pointer;
+    transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.boton-tema:hover,
+.boton-tema:focus-visible {
+    border-color: var(--color-acento);
+    background-color: var(--color-secundario);
+    transform: translateY(-2px) rotate(-12deg);
+}
+
+/* Transición suave de colores al cambiar de tema */
+body,
+header,
+footer,
+main section,
+main article {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===== 2. PALETA OSCURA ===== */
+/* Al redefinir las variables, todo lo que ya usa var(--...) cambia solo */
+body.modo-oscuro {
+    --color-primario: #f2a7b6;
+    --color-primario-hover: #f7c2cc;
+    --color-secundario: #33212a;
+    --color-secundario-alt: #4a2c37;
+    --color-acento: #e07a90;
+    --color-texto: #f1e5e8;
+    --color-texto-muted: #c2abb1;
+    --color-borde: #4d333b;
+    --color-borde-suave: #3b282e;
+    --color-blanco: #1a1215;
+    --color-fondo-suave: #231a1d;
+
+    /* Tonos propios de index.css y exploracion.css */
+    --color-rosa: #4f2b36;
+    --color-rosa-fuerte: #8e3c51;
+    --degradado-rosa: linear-gradient(to bottom, var(--color-rosa), var(--color-rosa-fuerte));
+
+    /* Sombras más marcadas para que se noten sobre fondo oscuro */
+    --sombra-suave: 0 4px 16px rgba(0, 0, 0, 0.35);
+    --sombra-tarjeta: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --sombra-hover: 0 14px 32px rgba(0, 0, 0, 0.55);
+
+    color-scheme: dark;
+}
+
+/* ===== 3. ESTRUCTURA COMÚN ===== */
+/* Se usan los id de cada página porque estilos.css también los usa
+   (un selector con id tiene más peso que uno con clase) */
+body.modo-oscuro header#encabezado-principal-contenido,
+body.modo-oscuro header#encabezado-principal-exploracion,
+body.modo-oscuro header#encabezado-principal-recursos,
+body.modo-oscuro header#encabezado-principal-multimedia,
+body.modo-oscuro header#encabezado-principal-contacto,
+body.modo-oscuro header.encabezado-principal-multimedia {
+    background-color: rgba(26, 18, 21, 0.96);
+}
+
+body.modo-oscuro footer.pie-de-pagina {
+    background-color: #120c0e;
+    color: var(--color-texto);
+    border-top: 1px solid var(--color-borde);
+}
+
+body.modo-oscuro .logo-pie a {
+    color: var(--color-texto);
+}
+
+body.modo-oscuro ::placeholder {
+    color: #8f7a80;
+}
+
+/* ===== 4. COMPONENTES CON COLORES FIJOS ===== */
+
+/* Fondos blancos fijos (#ffffff) que no usan variables */
+body.modo-oscuro .tabla-datos,
+body.modo-oscuro .tarjeta-servicio,
+body.modo-oscuro .tarjeta-recurso,
+body.modo-oscuro .seccion-dividida-video,
+body.modo-oscuro .columna-tabla .tabla-datos,
+body.modo-oscuro .paginacion-tabla a,
+body.modo-oscuro .tarjeta-informacion-descargas,
+body.modo-oscuro .tarjeta-beneficio-larga {
+    background-color: var(--color-fondo-suave);
+}
+
+/* Degradados que terminan en blanco o en rosado claro */
+body.modo-oscuro .encabezado-contenido,
+body.modo-oscuro .seccion-video-cta,
+body.modo-oscuro .seccion-dividida {
+    background: linear-gradient(135deg, var(--color-secundario) 0%, var(--color-blanco) 100%);
+}
+
+body.modo-oscuro .seccion-beneficios-central {
+    background: linear-gradient(180deg, var(--color-blanco) 0%, var(--color-fondo-suave) 100%);
+}
+
+body.modo-oscuro .Servi {
+    background: linear-gradient(to bottom, var(--color-blanco), var(--color-rosa));
+}
+
+body.modo-oscuro .columna-info-contacto {
+    background: linear-gradient(160deg, var(--color-secundario) 0%, #3d2530 55%, #4f2b36 100%);
+}
+
+body.modo-oscuro .seccion-hero {
+    background: linear-gradient(160deg, var(--color-fondo-suave) 0%, var(--color-secundario) 40%, #4f2b36 100%);
+}
+
+body.modo-oscuro .seccion-hero .titulo-principal {
+    color: var(--color-primario);
+}
+
+body.modo-oscuro .panel-multimedia {
+    background: linear-gradient(160deg, var(--color-blanco) 0%, var(--color-secundario) 55%, #4f2b36 100%);
+}
+
+body.modo-oscuro .contenedor-video,
+body.modo-oscuro .columna-video {
+    background: linear-gradient(135deg, #3a2a2f 0%, #2c1f24 100%);
+}
+
+/* Tarjetas semitransparentes blancas: se vuelven oscuras translúcidas */
+body.modo-oscuro .tarjeta-pasos,
+body.modo-oscuro .lista-datos-contacto li,
+body.modo-oscuro .recurso-ubicacion,
+body.modo-oscuro .recurso-instalaciones {
+    background: rgba(26, 18, 21, 0.55);
+    border-color: var(--color-borde);
+}
+
+body.modo-oscuro .lista-datos-contacto li:hover {
+    background: rgba(26, 18, 21, 0.85);
+}
+
+/* Texto blanco fijo sobre botones/etiquetas que ahora son rosados claros:
+   se cambia a oscuro para mantener el contraste */
+body.modo-oscuro .chip-filtro.activo,
+body.modo-oscuro .chip-filtro:hover,
+body.modo-oscuro .boton-borde,
+body.modo-oscuro .contenido-cta .boton-primario,
+body.modo-oscuro .marcador-anuncio-lateral .etiqueta-flotante,
+body.modo-oscuro .tarjeta-recurso .etiqueta-flotante,
+body.modo-oscuro .columna-tabla .tabla-datos th,
+body.modo-oscuro .paginacion-tabla .activo,
+body.modo-oscuro .contenedor-boton-centro .boton-primario {
+    color: var(--color-blanco);
+}
+
+/* Íconos negros (PNG) del header: se invierten para que se vean claros */
+body.modo-oscuro .acciones-usuario img {
+    filter: invert(1);
+}
+
+/* La página activa de la paginación conserva su color destacado */
+body.modo-oscuro .paginacion-tabla .activo {
+    background-color: var(--color-primario);
+    border-color: var(--color-primario);
+}
+
+/* Los encabezados internos (<header> de artículos y secciones) también
+   reciben el fondo blanco de estilos.css; aquí se oscurecen */
+body.modo-oscuro main header {
+    background-color: var(--color-blanco);
+}
+
+/* Íconos color vino sobre fondo oscuro: se les da un fondo rosado claro */
+body.modo-oscuro .icono-recurso {
+    background-color: var(--color-primario);
+}
+
+/* Enlaces del pie de página: el color secundario ahora es oscuro */
+body.modo-oscuro .enlaces-pie a {
+    color: var(--color-texto-muted);
+}
+
+body.modo-oscuro .enlaces-pie a:hover,
+body.modo-oscuro .enlaces-pie a:focus-visible {
+    color: var(--color-texto);
+}
+
+/* Contacto: tarjeta de horario (fondo rosado claro en modo oscuro) */
+body.modo-oscuro .info-horario strong,
+body.modo-oscuro .info-horario small {
+    color: rgba(26, 18, 21, 0.75);
+}
+
+body.modo-oscuro .estado-horario {
+    background-color: rgba(26, 18, 21, 0.12);
+}
+
+/* Contacto: íconos de redes pequeños */
+body.modo-oscuro .lista-redes-pequena a {
+    background-color: var(--color-primario);
+}
+
+/* Multimedia: círculo decorativo gris claro detrás del video */
+body.modo-oscuro .contenedor-video::before {
+    background-color: var(--color-secundario-alt);
+}
