@@ -1,0 +1,176 @@
+/*Modo oscuro*/
+body.modo-oscuro{
+    --color-primario: #f2a7b6;
+    --color-secundario: #33212a;
+    --color-secundario-alt: #4a2c37;
+    --color-acento: #e07a90;
+    --color-texto: #f1e5e8;
+    --color-texto-muted: #c2abb1;
+    --color-borde: #4d333b;
+    --color-borde-suave: #3b282e;
+    --color-blanco: #1a1215;
+    --color-fondo-suave: #231a1d;
+
+    --color-rosa: #4f2b36;
+    --color-rosa-fuerte: #8e3c51;
+    --degradado-rosa: linear-gradient(to bottom, var(--color-rosa), var(--color-rosa-fuerte));
+    
+    --sombra-suave: 0 4px 16px rgba(0,0,0, 0.35);
+    --sombra-tarjeta: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --sombra-hover: 0 14px 32px rgba(0, 0, 0, 0.55);
+    --color-primario-hover: #f7c2cc;
+    color-scheme: dark;
+}
+
+/*header*/
+body.modo-oscuro header#encabezado-principal-contenido,
+body.modo-oscuro header#encabezado-principal-exploracion,
+body.modo-oscuro header#encabezado-principal-recursos,
+body.modo-oscuro header#encabezado-principal-multimedia,
+body.modo-oscuro header#encabezado-principal-contacto {
+    background-color: rgba(26, 18, 21, 0.96);
+}
+body.modo-oscuro .acciones-usuario img{
+    filter: invert(1)
+}
+#btn-tema{
+    font-family: var(--fuente-principal);
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--color-texto);
+    padding: 7px 16px;
+    border-radius: var(--radio-pill);
+    border: 1px solid var(--color-borde);
+    background-color: var(--color-fondo-suave);
+    cursor: pointer;
+    white-space: nowrap;
+}
+#btn-tema:hover{
+    border-color: var(--color-acento);
+    background-color: var(--color-secundario);
+}
+/*footer*/
+body.modo-oscuro footer.pie-de-pagina{
+    background-color: #120c0e;
+    color: var(--color-texto);
+    border-top: 1px solid var(--color-borde);
+}
+body.modo-oscuro .logo-pie a{
+    color: var(--color-texto);
+}
+body.modo-oscuro .enlaces-pie a{
+    color: var(--color-texto-muted);
+}
+body.modo-oscuro .enlaces-pie a:hover {
+    color: var(--color-texto);
+}
+
+/*recursos y contenido*/
+body.modo-oscuro .tabla-datos,
+body.modo-oscuro .tarjeta-servicio,
+body.modo-oscuro .tarjeta-recurso,
+body.modo-oscuro .seccion-dividida-video,
+body.modo-oscuro .paginacion-tabla a,
+body.modo-oscuro .tarjeta-informacion-descargas,
+body.modo-oscuro .tarjeta-beneficio-larga {
+    background-color: var(--color-fondo-suave);
+}
+body.modo-oscuro .paginacion-tabla .activo{
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+}
+body.modo-oscuro .icono-recurso{
+    background-color: var(--color-primario);
+}
+body.modo-oscuro .encabezado-contenido,
+body.modo-oscuro .seccion-video-cta,
+body.modo-oscuro .seccion-dividida{
+    background: linear-gradient(135deg, var(--color-secundario), var(--color-blanco));
+}
+body.modo-oscuro .seccion-beneficios-central{
+    background: linear-gradient(180deg, var(--color-blanco), var(--color-fondo-suave));
+}
+body.modo-oscuro .contenedor-video,
+body.modo-oscuro .columna-video{
+    background: linear-gradient(135deg, #3a2a2f, #2c1f24);
+}
+body.modo-oscuro main header{
+    background-color: var(--color-blanco);
+}
+/*index*/
+body.modo-oscuro .Servi{
+    background: linear-gradient(to bottom, var(--color-blanco), var(--color-rosa));
+}
+/*multimedia*/
+body.modo-oscuro .seccion-hero{
+    background: linear-gradient(160deg, var(--color-fondo-suave), var(--color-secundario) 40%, #4f2b36);
+}
+body.modo-oscuro .seccion-hero .titulo-principal{
+    color: var(--color-primario);
+}
+body.modo-oscuro .panel-multimedia{
+    background: linear-gradient(160deg, var(--color-blanco), var(--color-secundario-alt) 55%, #4f2b36);
+}
+body.modo-oscuro .contenedor-video::before{
+    background-color: var(--color-secundario-alt);
+}
+body.modo-oscuro .control-carrusel{
+    background-color: var(--color-primario);
+}
+@supports selector(::scroll-button(*)){
+    body.modo-oscuro .pista-carrusel::scroll-button(left),
+    body.modo-oscuro .pista-carrusel::scroll-button(right){
+        background-color: var(--color-primario);
+    }
+}
+/*contacto*/
+body.modo-oscuro .columna-info-contacto{
+    background: linear-gradient(160deg, var(--color-secundario), #3d2530 55%, #4f2b36);
+}
+body.modo-oscuro .tarjeta-pasos,
+body.modo-oscuro .lista-datos-contacto li,
+body.modo-oscuro .recurso-ubicacion,
+body.modo-oscuro .recurso-instalaciones{
+    background: rgba(26, 18, 21, 0.55);
+    border-color: var(--color-borde);
+}
+body.modo-oscuro .chip-filtro.activo,
+body.modo-oscuro .boton-borde,
+body.modo-oscuro .contenido-cta .boton-primario,
+body.modo-oscuro .etiqueta-flotante,
+body.modo-oscuro .columna-tabla .tabla-datos th,
+body.modo-oscuro .contenedor-boton-centro .boton-primario{
+    color: var(--color-blanco);
+}
+body.modo-oscuro .lista-redes-miembro a{
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--color-secundario-alt);
+}
+body.modo-oscuro .lista-redes-miembro img{
+    opacity: 1;
+    filter: brightness(0) invert(1);
+}
+body.modo-oscuro .lista-redes-miembro a:hover{
+    background-color: var(--color-primario);
+}
+body.modo-oscuro .lista-redes-miembro a:hover img{
+    filter: brightness(0);
+}
+body.modo-oscuro .lista-redes-pequena a {
+    background-color: var(--color-primario);
+}
+body.modo-oscuro .lista-redes-pequena img{
+    opacity: 1;
+    filter: brightness(0);
+}
+body.modo-oscuro .lista-redes-pequena a:hover{
+    background-color: var(--color-primario-hover);
+}
+body.modo-oscuro .lista-redes-pequena a:hover img{
+    filter: brightness(0);
+}
