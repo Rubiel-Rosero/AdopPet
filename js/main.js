@@ -23,15 +23,36 @@ function cambiarTema() {
         localStorage.setItem('tema', 'claro');
     }
 }
-<<<<<<< HEAD
-if(localStorage.getItem('tema') === 'oscuro'){
-    body.classList.add('modo-oscuro');
-    btnCambiarTema.textContent = 'Modo claro';
-}else{
-    body.classList.remove('modo-oscuro');
-    btnCambiarTema.textContent = 'Modo oscuro';
+
+/**
+ * Qué hace: Lee el tema guardado en localStorage al cargar la página y lo
+ * aplica inmediatamente al body y al texto del botón.
+ * Por qué se implementó así: Garantiza persistencia visual en todas las páginas
+ * del portal evitando que el usuario tenga que volver a seleccionar su tema.
+ */
+function aplicarTemaGuardado() {
+    if (localStorage.getItem('tema') === 'oscuro') {
+        body.classList.add('modo-oscuro');
+        if (btnCambiarTema) {
+            btnCambiarTema.textContent = '☀️ Modo claro';
+        }
+    } else {
+        body.classList.remove('modo-oscuro');
+        if (btnCambiarTema) {
+            btnCambiarTema.textContent = '🌙 Modo oscuro';
+        }
+    }
 }
-/*Seccion 2 - Validacion del formulario */
+
+aplicarTemaGuardado();
+
+if (btnCambiarTema) {
+    btnCambiarTema.addEventListener('click', cambiarTema);
+}
+
+/* ==========================================================================
+   Sección 2 - Validación del formulario de contacto
+   ========================================================================== */
 const formContacto = document.getElementById('form-contacto')
 
 if(formContacto){
@@ -209,39 +230,6 @@ function mostrarExito(mensaje){
     }
     exito.textContent = mensaje;
 }
-=======
->>>>>>> 999d985263721c7c78b9b1805b02b7d43f271133
-
-/**
- * Qué hace: Lee el tema guardado en localStorage al cargar la página y lo
- * aplica inmediatamente al body y al texto del botón.
- * Por qué se implementó así: Garantiza persistencia visual en todas las páginas
- * del portal evitando que el usuario tenga que volver a seleccionar su tema.
- */
-function aplicarTemaGuardado() {
-    if (localStorage.getItem('tema') === 'oscuro') {
-        body.classList.add('modo-oscuro');
-        if (btnCambiarTema) {
-            btnCambiarTema.textContent = '☀️ Modo claro';
-        }
-    } else {
-        body.classList.remove('modo-oscuro');
-        if (btnCambiarTema) {
-            btnCambiarTema.textContent = '🌙 Modo oscuro';
-        }
-    }
-}
-
-aplicarTemaGuardado();
-
-if (btnCambiarTema) {
-    btnCambiarTema.addEventListener('click', cambiarTema);
-}
-
-/* ==========================================================================
-   Sección 2 - Validación del formulario de contacto
-   ========================================================================== */
-/* Espacio reservado para la validación del formulario de contacto */
 
 /* ==========================================================================
    Sección 3 - Botón 'Volver arriba'
