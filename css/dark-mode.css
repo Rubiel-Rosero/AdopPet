@@ -199,3 +199,55 @@ body.modo-oscuro .lista-redes-pequena a:hover{
 body.modo-oscuro .lista-redes-pequena a:hover img{
     filter: brightness(0);
 }
+
+/*
+Validacion del formulario de contacto
+*/
+
+/*color del error*/
+:root {
+    --color-error: #c62828;
+}
+
+body.modo-oscuro {
+    --color-error: #ff8a80;
+}
+
+/* Borde rojo en el campo con error */
+#form-contacto .input-error {
+    border-color: var(--color-error);
+    border-left-color: var(--color-error);
+    background-color: rgba(198, 40, 40, 0.06);
+}
+
+#form-contacto .input-error:focus {
+    box-shadow: 0 0 0 4px rgba(198, 40, 40, 0.18);
+}
+
+/* Mensaje de error debajo del campo */
+#form-contacto .error-msg {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-error);
+}
+
+/* Mensaje de exito: usa los colores de AdopPet (vino y rosado).
+   Como son variables, en modo oscuro cambia solo */
+#form-contacto .exito-msg{
+    margin-top: 18px;
+    padding: 14px 18px;
+    border-radius: var(--radio-suave);
+    background-color: var(--color-secundario);
+    border: 1.5px solid var(--color-acento);
+    border-left: 5px solid var(--color-primario);
+    color: var(--color-primario);
+    font-weight: 700;
+}
+
+/* Evita la letra capital de estilos.css en el mensaje de éxito */
+#form-contacto .exito-msg::first-letter {
+    font-size: inherit;
+    color: inherit;
+}
