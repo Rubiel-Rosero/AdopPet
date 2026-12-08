@@ -207,3 +207,22 @@ body.modo-oscuro {
     font-weight: 600;
     color: var(--color-error);
 }
+
+/* Mensaje de exito: usa los colores de AdopPet (vino y rosado).
+   Como son variables, en modo oscuro cambia solo */
+#form-contacto .exito-msg{
+    margin-top: 18px;
+    padding: 14px 18px;
+    border-radius: var(--radio-suave);
+    background-color: var(--color-secundario);
+    border: 1.5px solid var(--color-acento);
+    border-left: 5px solid var(--color-primario);
+    color: var(--color-primario);
+    font-weight: 700;
+}
+
+/* Evita la letra capital de estilos.css en el mensaje de éxito */
+#form-contacto .exito-msg::first-letter {
+    font-size: inherit;
+    color: inherit;
+}

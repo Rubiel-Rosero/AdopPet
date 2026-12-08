@@ -39,6 +39,12 @@ if(formContacto){
 
         // Antes de validar otra vez, se borran los errores anteriores
         campos.forEach((campo) => limpiarError(campo));
+
+        // Si había un mensaje de éxito anterior, se quita
+        const exitoAnterior = document.querySelector('.exito-msg');
+        if(exitoAnterior){
+            exitoAnterior.remove();
+        }
         console.log('formulario enviado')
 
         /*
@@ -145,6 +151,10 @@ if(formContacto){
             //metodos
             mostrarError(campoTermino, "Debe aceptar los terminos");
         }
+        if(!existenErrores){
+            mostrarExito('¡Gracias! Tu solicitud fue enviada. Pronto te contactaremos.');
+            formContacto.reset();
+        }
     });
 }
 /*
@@ -179,5 +189,15 @@ function limpiarError(campo){
     campo.classList.remove('input-error');
 }
 
-//
+//crear mensaje de exitos
+function mostrarExito(mensaje){
+    let exito = document.querySelector('.exito-msg');
+    if(!exito){
+        exito = document.createElement('p')
+        exito.classList.add('exito-msg');
+        formContacto.appendChild(exito);
+    }
+    exito.textContent = mensaje;
+}
+
 /*Seccion 3 - Boton volver arriba */
