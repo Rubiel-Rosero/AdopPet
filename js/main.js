@@ -56,7 +56,8 @@ if(formContacto){
         const campoMensaje = document.getElementById('mensaje');
         const campoTermino = document.getElementById('terminos')
 
-    
+        //Declaracion del RegEx
+        const patron = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; 
 
         //manejo de errores
         let existenErrores = false;
@@ -79,8 +80,11 @@ if(formContacto){
             console.log("El correo es obligatorio");
             //metodos
             mostrarError(campoCorreo, 'El correo es obligatorio');
+        }else if(patron.test(correo) == false){
+            existenErrores = true;
+            console.log("El correo no es valido");
+            mostrarError(campoCorreo, 'El correo no es valido');
         }
-
         if(clave === ''){
             existenErrores = true;
             console.log("La clave es obligatorio");
@@ -151,8 +155,7 @@ function mostrarError(campo, mensaje){
 
     error.textContent = mensaje;
     campo.classList.add('input-error');
-    
-
-    //agregar el elemento que muestra el mensaje de error
 }
+
+//
 /*Seccion 3 - Boton volver arriba */
