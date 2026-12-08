@@ -49,6 +49,31 @@ body.modo-oscuro .acciones-usuario img{
     border-color: var(--color-acento);
     background-color: var(--color-secundario);
 }
+
+/* Botón Volver Arriba: oculto entre 0px y 300px de scroll, visible con transición al superar 300px */
+#volver-arriba,
+.btn-volver-arriba {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(20px);
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#volver-arriba.visible,
+.btn-volver-arriba.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+#volver-arriba.visible:hover,
+.btn-volver-arriba.visible:hover,
+#volver-arriba.visible:focus-visible,
+.btn-volver-arriba.visible:focus-visible {
+    transform: translateY(-4px) scale(1.05);
+}
 /*footer*/
 body.modo-oscuro footer.pie-de-pagina{
     background-color: #120c0e;
