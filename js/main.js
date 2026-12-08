@@ -25,8 +25,20 @@ if(localStorage.getItem('tema') === 'oscuro'){
 const formContacto = document.getElementById('form-contacto')
 
 if(formContacto){
+
+    // Todos los campos del formulario (inputs y textarea)
+    const campos = formContacto.querySelectorAll('input, textarea');
+
+    // Mientras el usuario escribe o marca algo, se borra el error de ese campo
+    campos.forEach((campo) => {
+        campo.addEventListener('input', () => limpiarError(campo));
+    });
+
     formContacto.addEventListener('submit',(event) =>{
         event.preventDefault();
+
+        // Antes de validar otra vez, se borran los errores anteriores
+        campos.forEach((campo) => limpiarError(campo));
         console.log('formulario enviado')
 
         /*
@@ -155,6 +167,16 @@ function mostrarError(campo, mensaje){
 
     error.textContent = mensaje;
     campo.classList.add('input-error');
+}
+
+//Eliminar mensaje de error y la clase de error
+function limpiarError(campo){
+    const formGrupo = campo.closest('.form-grupo') || campo.parentElement;
+    const error = formGrupo.querySelector('.error-msg');
+    if(error){
+        error.remove();
+    }
+    campo.classList.remove('input-error');
 }
 
 //
