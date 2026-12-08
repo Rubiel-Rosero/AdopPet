@@ -150,7 +150,8 @@ function mostrarError(campo, mensaje){
     }
 
     error.textContent = mensaje;
-
+    campo.classList.add('input-error');
+    
 
     //agregar el elemento que muestra el mensaje de error
 }
