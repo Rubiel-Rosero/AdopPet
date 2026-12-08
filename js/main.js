@@ -22,5 +22,10 @@ if(localStorage.getItem('tema') === 'oscuro'){
     btnCambiarTema.textContent = 'Modo oscuro';
 }
 /*Seccion 2 - Validacion del formulario */
+const formContacto = document.getElementById('form-contacto')
 
+formContacto.addEventListener('submit',(event) =>{
+    event.preventDefault();
+    console.log('formulario enviado')
+})
 /*Seccion 3 - Boton volver arriba */
